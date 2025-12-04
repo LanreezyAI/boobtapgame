@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PicTap Game</title>
+
+  <!-- Link to CSS file -->
+  <link rel="stylesheet" href="tap-game.css" />
+</head>
+<body>
+
+  <!-- Game Title -->
+  <header>
+    <h1>BoobTap 😋</h1>
+    <p>Tap the popping pictures as fast as you can!</p>
+  </header>
+
+  <!-- Controls Section -->
+  <section class="game-controls">
+    <button id="start-btn">Start Game</button>
+
+    <!-- Score Display -->
+    <div class="score-box">
+      Score: <span id="score">0</span>
+    </div>
+
+    <!-- Timer Display -->
+    <div class="timer-box">
+      Time Left: <span id="timer">30</span>s
+    </div>
+  </section>
+
+  <!-- Final Message (shown when game ends) -->
+  <div id="final-message" class="final-message"></div>
+
+  <!-- Game Board (6 Holes) -->
+  <section class="game-board">
+    <div class="hole">
+      <img src="photo.png" alt="Tap Target" class="target-img" />
+    </div>
+
+    <div class="hole">
+      <img src="photo.png" alt="Tap Target" class="target-img" />
+    </div>
+
+    <div class="hole">
+      <img src="photo.png" alt="Tap Target" class="target-img" />
+    </div>
+
+    <div class="hole">
+      <img src="photo.png" alt="Tap Target" class="target-img" />
+    </div>
+
+    <div class="hole">
+      <img src="photo.png" alt="Tap Target" class="target-img" />
+    </div>
+
+    <div class="hole">
+      <img src="photo.png" alt="Tap Target" class="target-img" />
+    </div>
+  </section>
+
+  <audio id="tap-sound" src="moan.mp3" preload="auto"></audio>
+
+
+  <!-- Link to JavaScript file -->
+  <script src="tap-game.js"></script>
+</body>
+</html>

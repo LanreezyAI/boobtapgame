@@ -1,0 +1,139 @@
+/* ---- Page Background ---- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+
+  /* Bright blue gradient background */
+  background: linear-gradient(135deg, #4da3ff, #003d99);
+  color: white; /* Make text readable */
+  text-align: center; /* Center most content */
+}
+
+/* ---- Page Header ---- */
+header h1 {
+  margin-top: 30px;
+  font-size: 3rem;
+  text-shadow: 2px 2px 5px #002a66; /* Add depth */
+}
+
+header p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+/* ---- Game Controls Section ---- */
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px; /* Space between items */
+  align-items: center;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  margin-bottom: 20px;
+}
+
+/* ---- Start Button ---- */
+#start-btn {
+  padding: 10px 20px;
+  background-color: #00c8ff; /* Bright cyan */
+  border: none;
+  border-radius: 8px; /* Smooth edges */
+  color: #003d66; /* Darker blue text */
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s; /* Smooth hover effect */
+}
+
+#start-btn:hover {
+  background-color: #00a8d6; /* Darker shade on hover */
+}
+
+/* ---- Score & Timer Boxes ---- */
+.score-box,
+.timer-box {
+  background-color: rgba(255, 255, 255, 0.2); /* Soft frosted look */
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  min-width: 120px; /* Keep size consistent */
+}
+
+/* ---- Final Message ---- */
+.final-message {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin: 20px 0;
+  min-height: 40px; /* Reserve space even when empty */
+}
+
+/* ---- Game Board Grid ---- */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns */
+  gap: 25px; /* Space between holes */
+  max-width: 500px;
+  margin: 0 auto; /* Center the whole board */
+  margin-bottom: 40px;
+}
+
+/* ---- Each Hole ---- */
+.hole {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto; /* Center in grid cell */
+
+  background-color: #0066cc; /* Darker blue hole background */
+  border-radius: 50%; /* Make the hole circular */
+
+  display: flex; /* Allow centering inside */
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden; /* Hide popping image edges */
+  position: relative;
+  cursor: pointer; /* Show it's clickable */
+  transition: background-color 0.2s ease;
+}
+
+.hole:hover {
+  background-color: #0052a3; /* Darker on hover */
+}
+
+/* Only reveal the image on hover when it is actually active.
+   This prevents a hover from showing an image that isn't clickable
+   (which caused two visible images and unresponsive taps). */
+.hole:hover .target-img.active {
+  opacity: 1; /* Show image on hover when active */
+  transform: scale(1); /* Display at full size */
+  pointer-events: auto; /* Allow clicking when active */
+}
+
+/* ---- Target Image ---- */
+.target-img {
+  width: 70px;
+  height: 70px;
+  opacity: 0; /* Hidden initially */
+  border-radius: 50%; /* Make image circular */
+  pointer-events: none; /* Can't click unless popped up */
+
+  /* Center the image in its hole */
+  position: absolute;
+
+  /* Pop animation definition */
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  transform: scale(0); /* Start shrunk */
+}
+
+/* ---- When JS adds the 'active' class, the image pops out ---- */
+.target-img.active {
+  opacity: 1; /* Make visible */
+  transform: scale(1); /* Pop to full size */
+  pointer-events: auto; /* Allow clicking */
+}
+
+/* ---- When the image is clicked ---- */
+.target-img.hit {
+  border: 3px solid red;
+  border-radius: 50%;
+}
